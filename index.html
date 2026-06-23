@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTS — 텍스트 음성 변환</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">🔊</span>
+        <div>
+          <h1>TTS Reader</h1>
+          <p class="subtitle">텍스트를 자연스러운 음성으로 읽어줍니다</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card input-card">
+        <label for="text-input" class="label">읽을 텍스트</label>
+        <textarea
+          id="text-input"
+          class="text-input"
+          placeholder="여기에 텍스트를 입력하세요. 예: 안녕하세요, 오늘 날씨가 좋네요."
+          rows="8"
+        ></textarea>
+        <div class="input-footer">
+          <span id="char-count" class="char-count">0자</span>
+          <button type="button" id="btn-clear" class="btn-text">지우기</button>
+        </div>
+      </section>
+
+      <section class="card settings-card">
+        <h2 class="section-title">음성 설정</h2>
+
+        <div class="field">
+          <label for="voice-select" class="label">목소리</label>
+          <select id="voice-select" class="select">
+            <option value="">목소리 불러오는 중...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="lang-filter" class="label">언어 필터</label>
+          <select id="lang-filter" class="select">
+            <option value="all">전체</option>
+            <option value="ko" selected>한국어</option>
+            <option value="en">영어</option>
+            <option value="ja">일본어</option>
+            <option value="zh">중국어</option>
+          </select>
+        </div>
+
+        <div class="field preset-field">
+          <span class="label">남성 톤 스타일</span>
+          <div class="preset-group" role="group" aria-label="남성 톤 스타일 프리셋">
+            <button type="button" class="preset-btn" data-preset="male-bright">
+              <span class="preset-name">높은</span>
+              <span class="preset-desc">밝고 경쾌한 톤</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="male-calm">
+              <span class="preset-name">차분한</span>
+              <span class="preset-desc">낮고 안정적인 톤</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="male-casual">
+              <span class="preset-name">자유분방한</span>
+              <span class="preset-desc">편하고 활기찬 톤</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field preset-field">
+          <span class="label">여성 톤 스타일</span>
+          <div class="preset-group" role="group" aria-label="여성 톤 스타일 프리셋">
+            <button type="button" class="preset-btn" data-preset="female-bright">
+              <span class="preset-name">높음</span>
+              <span class="preset-desc">맑고 환한 톤</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="female-calm">
+              <span class="preset-name">차분한</span>
+              <span class="preset-desc">부드럽고 안정적인 톤</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="female-casual">
+              <span class="preset-name">자유분방한</span>
+              <span class="preset-desc">가볍고 활발한 톤</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-field">
+            <div class="slider-header">
+              <label for="rate" class="label">속도</label>
+              <span id="rate-value" class="slider-value">1.0x</span>
+            </div>
+            <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label for="pitch" class="label">음높이</label>
+              <span id="pitch-value" class="slider-value">1.0</span>
+            </div>
+            <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-header">
+              <label for="volume" class="label">볼륨</label>
+              <span id="volume-value" class="slider-value">100%</span>
+            </div>
+            <input type="range" id="volume" min="0" max="1" step="0.05" value="1" />
+          </div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <button type="button" id="btn-speak" class="btn btn-primary">
+          <span aria-hidden="true">▶</span> 재생
+        </button>
+        <button type="button" id="btn-pause" class="btn btn-secondary" disabled>
+          <span aria-hidden="true">⏸</span> 일시정지
+        </button>
+        <button type="button" id="btn-resume" class="btn btn-secondary" disabled>
+          <span aria-hidden="true">▶</span> 계속
+        </button>
+        <button type="button" id="btn-stop" class="btn btn-danger" disabled>
+          <span aria-hidden="true">⏹</span> 정지
+        </button>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite">준비됨</p>
+    </main>
+
+    <footer class="footer">
+      <p>브라우저 내장 Web Speech API 사용 · Chrome / Edge 권장</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
